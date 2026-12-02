@@ -13,14 +13,21 @@
   });
 
   // Phone (list layout): start at today instead of Monday.
-  // Scroll only this document, after the first paint. scrollIntoView() also scrolls the Home Assistant page
-  // around the ingress iframe; in the iOS app that left the panel black until the user touched the screen.
+  // iOS app: when the panel first opens, Home Assistant is still setting up the ingress iframe. Scrolling then
+  // left the panel black until the user touched the screen. So: scroll only this document (not the page around
+  // the iframe), only once it has fully loaded, and repaint afterwards.
   const today = document.querySelector(".day.is-today");
   if (today && window.matchMedia("(max-width: 760px)").matches) {
-    requestAnimationFrame(() => {
-      const page = document.scrollingElement || document.documentElement;
-      page.scrollTop += today.getBoundingClientRect().top;
-    });
+    const frame = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
+    const jump = () =>
+      frame(() => {
+        const page = document.scrollingElement || document.documentElement;
+        page.scrollTop += today.getBoundingClientRect().top;
+        document.body.style.transform = "translateZ(0)"; // force a new layer = a repaint
+        frame(() => document.body.style.removeProperty("transform"));
+      });
+    if (document.readyState === "complete") jump();
+    else window.addEventListener("load", jump, { once: true });
   }
 
   const toast = document.getElementById("toast");

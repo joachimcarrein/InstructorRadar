@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- iPhone (Home Assistant app): second attempt at the black panel when the app first opens. The jump to today now
+  waits until the page has fully loaded, and the panel is repainted afterwards.
+
 ## 2026.12.0
 
 - iPhone (Home Assistant app): the schedule no longer stays black after loading until you touch the screen. Jumping
