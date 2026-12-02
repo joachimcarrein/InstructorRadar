@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.1
+
 - iPhone (Home Assistant app): second attempt at the black panel when the app first opens. The jump to today now
   waits until the page has fully loaded, and the panel is repainted afterwards.
 
