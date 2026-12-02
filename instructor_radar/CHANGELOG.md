@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- iPhone (Home Assistant app): the schedule no longer stays black after loading until you touch the screen. Jumping
+  to today on a phone now scrolls only the app itself, not the Home Assistant page around it.
+
 ## 2026.11.6
 
 - Problems (refused login, captcha, unexpected planner answer, planner unreachable) no longer raise a notification
