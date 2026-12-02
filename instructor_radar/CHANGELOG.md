@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.0
+
 - iPhone (Home Assistant app): the schedule no longer stays black after loading until you touch the screen. Jumping
   to today on a phone now scrolls only the app itself, not the Home Assistant page around it.
 
