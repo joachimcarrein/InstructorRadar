@@ -29,6 +29,7 @@ options:
   auth_mode: none
   totp_secret: ""
   log_level: info
+  telemetry: true
 schema:
   provider: list(biqsdrive)
   base_url: url
@@ -37,3 +38,4 @@ schema:
   auth_mode: list(none|totp|manual)
   totp_secret: password?
   log_level: list(trace|debug|info|warning|error)?
+  telemetry: bool?

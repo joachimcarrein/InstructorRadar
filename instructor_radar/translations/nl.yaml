@@ -1,0 +1,7 @@
+configuration:
+  telemetry:
+    name: Anoniem aantal installaties
+    description: >-
+      Stuurt bij het opstarten en daarna eens per dag een willekeurige ID, de naam van de app en de versie, zodat het
+      aantal installaties per versie geteld kan worden. Er wordt niets anders verstuurd. Zet dit uit om niets meer te
+      versturen.

@@ -32,6 +32,23 @@ The UI is available in English, Dutch and French.
 
 See [DOCS.md](instructor_radar/DOCS.md) for the full documentation.
 
+## Privacy / anonymous statistics
+
+To know how many installs there are of each version, the app sends one small message at start-up and then once a
+day to `https://ha-app-installs.joachim-carrein.workers.dev/ping`. It contains only:
+
+- a **random ID**, generated once and stored in the app's `/data` folder (`install_id`), so that an install is
+  counted once;
+- the **app name** (`instructor_radar`);
+- the **version** of the app.
+
+Nothing else is sent: no planner, login, lessons, settings or Home Assistant details. Your IP address is not stored.
+If the message cannot be sent, the app simply carries on. The counting service is open source, so anyone can read
+exactly what it stores: [HA-App-Installs-Cloudflare-Worker](https://github.com/joachimcarrein/HA-App-Installs-Cloudflare-Worker).
+
+**To turn it off**, set `telemetry` to `false` on the app's **Configuration** tab and restart it. Nothing is sent
+then and no ID is created (an ID from earlier can be removed by deleting `/data/install_id`).
+
 ## Development
 
 Requires Python 3.13.
