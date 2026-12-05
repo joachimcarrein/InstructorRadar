@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.2
+
 - **Install count**: at start-up and once a day the app sends a random install ID, its name and its version, so
   the number of installs per version can be counted. Nothing else is sent. The counting service does not store IP
   addresses. Turn it off with the new option `telemetry: false` (see *Privacy* in the documentation).
