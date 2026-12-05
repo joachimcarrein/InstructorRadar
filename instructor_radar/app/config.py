@@ -28,6 +28,7 @@ class Options:
     auth_mode: str = "none"
     totp_secret: str = field(default="", repr=False)
     log_level: str = "info"
+    telemetry: bool = True  # install count with a random install ID (see telemetry.py)
 
 
 def parse_fetch_times(values: list[str] | tuple[str, ...]) -> tuple[dt.time, ...]:
@@ -62,6 +63,7 @@ def parse_options(raw: dict) -> Options:
         auth_mode=auth_mode,
         totp_secret=str(raw.get("totp_secret", "") or "").replace(" ", ""),
         log_level=str(raw.get("log_level", "info") or "info"),
+        telemetry=str(raw.get("telemetry", True)).strip().lower() not in ("false", "0", "no", "off"),
     )
 
 

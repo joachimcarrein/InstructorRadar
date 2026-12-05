@@ -1,0 +1,7 @@
+configuration:
+  telemetry:
+    name: Comptage anonyme des installations
+    description: >-
+      Envoie un identifiant aléatoire, le nom de l'app et sa version au démarrage puis une fois par jour, afin de
+      compter les installations par version. Rien d'autre n'est envoyé. Désactivez cette option pour ne plus rien
+      envoyer.

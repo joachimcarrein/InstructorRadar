@@ -13,7 +13,8 @@ about students, so a few rules are stricter than usual.
 - **Be gentle with the planner.** Planners limit simultaneous sessions per account: one short session per run
   (login, sequential reads, logout in `finally`), no keep-alive, no session reuse, no retry after a refused login.
 - **Read-only.** A provider only calls endpoints on its allowlist, and only ones that read.
-- **No external calls** except the planner and the Supervisor. No telemetry.
+- **No external calls** except the planner, the Supervisor and the install count in `app/telemetry.py`
+  (random install ID, app name, version; opt-out with the `telemetry` option). Never add anything to that ping.
 - **English** for code, comments, commits and docs.
 
 ## Development

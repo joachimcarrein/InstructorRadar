@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from aiohttp import web
 
-from . import __version__
+from . import __version__, telemetry
 from .config import ConfigError, Options, load_options, load_raw
 from .ha import FakeHomeAssistant, from_environment
 from .providers import get_provider
@@ -142,6 +142,9 @@ async def main() -> None:
         # Very first start (or demo): fetch once so the UI is not empty. Never repeated on restarts, so a restart
         # loop cannot hammer the planner's login.
         tasks.append(asyncio.create_task(radar.run("startup")))
+    # Install count (random install ID, app name, version), only for real installs (not in development or demo).
+    if ping := telemetry.start(addon_mode and options.telemetry, data_dir, __version__):
+        tasks.append(ping)
 
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()

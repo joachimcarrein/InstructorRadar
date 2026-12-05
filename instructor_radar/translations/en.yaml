@@ -1,0 +1,6 @@
+configuration:
+  telemetry:
+    name: Anonymous install count
+    description: >-
+      Sends a random ID, the app name and the version at start-up and once a day, so installs per version can be
+      counted. Nothing else is sent. Turn it off to stop all pings.

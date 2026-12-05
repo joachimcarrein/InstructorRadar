@@ -51,6 +51,7 @@ The add-on's **Configuration** tab holds only the planner login. Everything else
 | `auth_mode` | `none` | `none` (no 2FA), `totp` (2FA with an authenticator app), `manual` (not implemented yet). |
 | `totp_secret` | – | For `totp`: the secret key of the authenticator (the text behind the QR code). |
 | `log_level` | `info` | `debug` for troubleshooting (still no lesson details in the log). |
+| `telemetry` | `true` | Install count: a random install ID, the app name and the version (see *Privacy*). `false` sends nothing. |
 
 ## Settings (in the app)
 
@@ -179,7 +180,10 @@ The schedule in Instructor Radar catches up at the next fetch time.
   and the lesson list are used, the rest is discarded at once.
 - Switching *Show student names* or *Show student ages* off removes the stored names and ages right away.
 - The log contains counts only (lessons, changes, requests), never lesson or student details, never your password.
-- Nothing is sent anywhere except to your planner and to Home Assistant itself. No telemetry.
+- Nothing is sent anywhere except to your planner, to Home Assistant itself and, unless you switch `telemetry` off,
+  an install count: at start-up and once a day a random install ID (stored in `/data/install_id`), the app name
+  and the version go to `ha-app-installs.joachim-carrein.workers.dev`. The counting service does not store IP
+  addresses. With `telemetry: false` nothing is sent and no ID is created.
 - Data lives in the add-on's `/data` folder (part of Home Assistant backups): `state.json` (schedule from this week's
   Monday, history of the students in it, change log), `settings.json` (the settings for everyone) and `users.json`
   (per Home Assistant user: language, notification devices and choices, which reminders were sent).
