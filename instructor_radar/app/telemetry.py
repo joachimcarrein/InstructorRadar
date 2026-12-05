@@ -1,6 +1,6 @@
-"""Anonymous install count (opt-out with the add-on option `telemetry: false`).
+"""Install count with a random install ID (opt-out with the add-on option `telemetry: false`).
 
-Sent: a random install id (stored in /data/install_id), the app slug and the app version. Nothing else: no planner,
+Sent: a random install ID (stored in /data/install_id), the app slug and the app version. Nothing else: no planner,
 no settings, no Home Assistant details, a neutral User-Agent. A failed ping never affects the app and is logged at
 debug level only.
 """

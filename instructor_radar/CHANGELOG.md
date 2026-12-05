@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- **Anonymous install count**: at start-up and once a day the app sends a random ID, its name and its version, so
-  the number of installs per version can be counted. Nothing else is sent and no IP address is stored. Turn it
-  off with the new option `telemetry: false` (see *Privacy* in the documentation).
+- **Install count**: at start-up and once a day the app sends a random install ID, its name and its version, so
+  the number of installs per version can be counted. Nothing else is sent. The counting service does not store IP
+  addresses. Turn it off with the new option `telemetry: false` (see *Privacy* in the documentation).
 
 ## 2026.12.1
 

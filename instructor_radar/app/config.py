@@ -28,7 +28,7 @@ class Options:
     auth_mode: str = "none"
     totp_secret: str = field(default="", repr=False)
     log_level: str = "info"
-    telemetry: bool = True  # anonymous install count (see telemetry.py)
+    telemetry: bool = True  # install count with a random install ID (see telemetry.py)
 
 
 def parse_fetch_times(values: list[str] | tuple[str, ...]) -> tuple[dt.time, ...]:

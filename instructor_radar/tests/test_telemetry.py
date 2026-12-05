@@ -1,4 +1,4 @@
-"""Anonymous install count: nothing when switched off, never an error when the ping fails."""
+"""Install count with a random install ID: nothing when switched off, never an error when the ping fails."""
 
 import asyncio
 import logging

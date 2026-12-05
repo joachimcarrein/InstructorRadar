@@ -142,7 +142,7 @@ async def main() -> None:
         # Very first start (or demo): fetch once so the UI is not empty. Never repeated on restarts, so a restart
         # loop cannot hammer the planner's login.
         tasks.append(asyncio.create_task(radar.run("startup")))
-    # Anonymous install count, only for real installs (not in development or demo).
+    # Install count (random install ID, app name, version), only for real installs (not in development or demo).
     if ping := telemetry.start(addon_mode and options.telemetry, data_dir, __version__):
         tasks.append(ping)
 
