@@ -184,6 +184,7 @@ The schedule in Instructor Radar catches up at the next fetch time.
   an install count: at start-up and once a day a random install ID (stored in `/data/install_id`), the app name
   and the version go to `ha-app-installs.joachim-carrein.workers.dev`. The counting service does not store IP
   addresses. With `telemetry: false` nothing is sent and no ID is created.
+  The counts (totals only, no install IDs) are public: [install statistics](https://ha-app-installs.joachim-carrein.workers.dev/#instructor_radar).
 - Data lives in the add-on's `/data` folder (part of Home Assistant backups): `state.json` (schedule from this week's
   Monday, history of the students in it, change log), `settings.json` (the settings for everyone) and `users.json`
   (per Home Assistant user: language, notification devices and choices, which reminders were sent).
