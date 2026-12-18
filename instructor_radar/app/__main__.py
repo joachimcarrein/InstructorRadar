@@ -13,6 +13,7 @@ import logging
 import os
 import signal
 import sys
+import threading
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -82,11 +83,30 @@ async def _scheduler(radar: Radar) -> None:
             log.exception("Scheduler error")
 
 
-async def _stdin(radar: Radar) -> None:
-    """hassio.addon_stdin: any 'fetch' line triggers a fetch (same rate limit as the UI button)."""
-    loop = asyncio.get_running_loop()
+def _read_lines(stream, loop: asyncio.AbstractEventLoop, lines: asyncio.Queue[str]) -> None:
+    """Blocking reader for a daemon thread; '' marks the end of the stream."""
     while True:
-        line = await loop.run_in_executor(None, sys.stdin.readline)
+        line = stream.readline()
+        try:
+            loop.call_soon_threadsafe(lines.put_nowait, line)
+        except RuntimeError:  # loop closed: the app is stopping
+            return
+        if not line:
+            return
+
+
+async def _stdin(radar: Radar, stream=None) -> None:
+    """hassio.addon_stdin: any 'fetch' line triggers a fetch (same rate limit as the UI button).
+
+    The blocking read runs in a daemon thread, not in the default executor: asyncio.run() waits for executor threads
+    when it closes, and a readline() on an open stdin never returns, so the app would hang on stop until the
+    Supervisor kills it (and marks it as failed).
+    """
+    loop = asyncio.get_running_loop()
+    lines: asyncio.Queue[str] = asyncio.Queue()
+    threading.Thread(target=_read_lines, args=(stream or sys.stdin, loop, lines), name="stdin", daemon=True).start()
+    while True:
+        line = await lines.get()
         if not line:
             return  # stdin closed
         if not is_fetch_command(line):
