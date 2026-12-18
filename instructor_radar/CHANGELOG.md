@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dependency updates: pyotp 2.12.5 (security hardening of one-time codes), ruff 0.17.7 (development only).
+
 ## 2026.12.2
 
 - **Install count**: at start-up and once a day the app sends a random install ID, its name and its version, so
