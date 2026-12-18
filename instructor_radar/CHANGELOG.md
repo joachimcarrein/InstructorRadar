@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026.12.4
+
 - Stopping the app no longer leaves it in the *error* state: it waited for input that never came and was
   killed by the Supervisor after its stop timeout.
 
