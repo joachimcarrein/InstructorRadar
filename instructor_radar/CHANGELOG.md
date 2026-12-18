@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Stopping the app no longer leaves it in the *error* state: it waited for input that never came and was
+  killed by the Supervisor after its stop timeout.
+
 ## 2026.12.3
 
 - Dependency updates: pyotp 2.12.5 (security hardening of one-time codes), ruff 0.17.7 (development only).
